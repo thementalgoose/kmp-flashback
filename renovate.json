@@ -15,10 +15,10 @@
       "enabled": false
     },
     {
-      "matchPackagePatterns": [
-        "/^io\\.insert-koin:/"
-      ],
-      "excludeVersions": ["4.1.1"]
+      "excludeVersions": ["4.1.1"],
+      "matchPackageNames": [
+        "//^io\\.insert-koin://"
+      ]
     },
     {
       "matchPackageNames": [
