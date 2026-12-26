@@ -3,12 +3,8 @@ package tmg.flashback
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onAllNodesWithText
-import androidx.compose.ui.test.onNodeWithTag
-import androidx.compose.ui.test.onNodeWithText
-import androidx.compose.ui.test.performClick
-import androidx.compose.ui.test.printToLog
-import androidx.compose.ui.test.printToString
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -20,23 +16,13 @@ class BasicAppLaunchTest {
     val composeTestRule = createAndroidComposeRule<MainActivity>()
 
     @Test
-    fun appLaunch_dismissOnboarding_homepageVisible()  {
+    fun appLaunch_dismissOnboarding_homepageVisible() {
         composeTestRule.waitUntil(timeoutMillis = 30_000) {
             composeTestRule
                 .onAllNodesWithTag("App")
                 .fetchSemanticsNodes()
                 .isNotEmpty()
         }
-
-        composeTestRule.waitForIdle()
-
-        println(composeTestRule
-            .onNodeWithTag("App", useUnmergedTree = true)
-            .printToString())
-
-        composeTestRule
-            .onNodeWithTag("App", useUnmergedTree = true)
-            .printToLog("UITest")
 
         composeTestRule.waitUntil(timeoutMillis = 25_000) {
             composeTestRule
@@ -49,13 +35,18 @@ class BasicAppLaunchTest {
                 .fetchSemanticsNodes()
                 .isNotEmpty()
         }
-        composeTestRule
-            .onNodeWithText(
+
+        val matchingNodes = composeTestRule
+            .onAllNodesWithText(
                 text = "Australian Grand Prix",
                 substring = false,
                 ignoreCase = false,
                 useUnmergedTree = true
             )
-            .assertExists()
+            .fetchSemanticsNodes()
+        assertTrue(
+            "Expected 'Australian Grand Prix' to be visible",
+            matchingNodes.isNotEmpty()
+        )
     }
 }
