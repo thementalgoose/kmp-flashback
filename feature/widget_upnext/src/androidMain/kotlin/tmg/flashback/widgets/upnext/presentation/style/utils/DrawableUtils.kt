@@ -20,7 +20,7 @@ object DrawableUtils {
             return R.drawable.empty
         }
         return try {
-            FlagKit.getResId(this, flag.lowercase(Locale.ENGLISH))
+            FlagKit.getResId(flag.lowercase(Locale.ENGLISH))
         } catch (e: RuntimeException) {
             R.drawable.empty
         }

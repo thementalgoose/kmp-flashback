@@ -2,7 +2,7 @@ package tmg.flashback.formula1.model
 
 import kotlinx.datetime.DateTimeUnit
 import kotlin.time.Clock
-import kotlinx.datetime.Instant
+import kotlin.time.Instant
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.LocalTime
@@ -92,7 +92,7 @@ data class Timestamp(
         char('-')
         monthNumber(Padding.ZERO)
         char('-')
-        dayOfMonth(Padding.ZERO)
+        day(Padding.ZERO)
     }
     private val timeFormat = LocalTime.Format {
         hour(Padding.ZERO)

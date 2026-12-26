@@ -9,12 +9,12 @@ Pod::Spec.new do |spec|
     spec.vendored_frameworks      = 'build/cocoapods/framework/ComposeApp.framework'
     spec.libraries                = 'c++'
     spec.ios.deployment_target    = '27.1'
-    spec.dependency 'FirebaseAnalytics', '~> 11.13'
-    spec.dependency 'FirebaseCore', '~> 11.13'
-    spec.dependency 'FirebaseCrashlytics', '~> 11.13'
-    spec.dependency 'FirebaseInstallations', '~> 11.13'
-    spec.dependency 'FirebaseMessaging', '~> 11.13'
-    spec.dependency 'FirebaseRemoteConfig', '~> 11.13'
+    spec.dependency 'FirebaseAnalytics', '~> 12.19'
+    spec.dependency 'FirebaseCore', '~> 12.19'
+    spec.dependency 'FirebaseCrashlytics', '~> 12.19'
+    spec.dependency 'FirebaseInstallations', '~> 12.19'
+    spec.dependency 'FirebaseMessaging', '~> 12.19'
+    spec.dependency 'FirebaseRemoteConfig', '~> 12.19'
     if !Dir.exist?('build/cocoapods/framework/ComposeApp.framework') || Dir.empty?('build/cocoapods/framework/ComposeApp.framework')
         raise "
         Kotlin framework 'ComposeApp' doesn't exist yet, so a proper Xcode project can't be generated.
