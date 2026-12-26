@@ -129,7 +129,7 @@ val rssDateTimeFormats = listOf(
     LocalDateTime.Format {
         dayOfWeek(DayOfWeekNames.ENGLISH_ABBREVIATED)
         chars(", ")
-        dayOfMonth(Padding.ZERO)
+        day(Padding.ZERO)
         char(' ')
         monthName(ENGLISH_ABBREVIATED)
         char(' ')
