@@ -19,6 +19,7 @@ import androidx.compose.ui.graphics.PaintingStyle
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.unit.IntSize
 import kotlinx.coroutines.isActive
+import tmg.flashback.infrastructure.device.Device
 import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.roundToInt
@@ -36,7 +37,7 @@ private const val angleDivisor = 10000.0f
 private const val baseSpeedPxAt60Fps = 2
 
 fun Modifier.snow(isEnabled: Boolean, drawOver: Boolean = true): Modifier {
-    if (isEnabled) {
+    if (isEnabled && !Device.isInstrumented) {
         return this.snowfall(drawOver = drawOver)
     }
     return this

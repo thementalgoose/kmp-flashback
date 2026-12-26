@@ -66,6 +66,15 @@ actual object Device: KoinComponent {
     actual val isDebug: Boolean
         get() = applicationId.contains(".sandbox")
 
+    actual val isInstrumented: Boolean
+        get() = try {
+            val registry = Class.forName("androidx.test.platform.app.InstrumentationRegistry")
+            val method = registry.getMethod("getInstrumentation")
+            method.invoke(null) != null
+        } catch (t: Throwable) {
+            false
+        }
+
     actual val platform: Platform
         get() = Platform.Android
 

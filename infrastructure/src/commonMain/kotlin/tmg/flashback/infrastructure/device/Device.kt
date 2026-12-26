@@ -10,6 +10,7 @@ expect object Device {
     val isRuntimeNotificationsSupported: Boolean
     val isEmulator: Boolean
     val isDebug: Boolean
+    val isInstrumented: Boolean
     val platform: Platform
     val osVersion: String
     val brand: String
@@ -47,6 +48,7 @@ fun Device.log() {
     logInfo("Device", "isRuntimeNotificationsSupported: $isRuntimeNotificationsSupported")
     logInfo("Device", "isEmulator: $isEmulator")
     logInfo("Device", "isDebug: $isDebug")
+    logInfo("Device", "isInstrumented: $isInstrumented")
     logInfo("Device", "platform: $platform")
     logInfo("Device", "osVersion: $osVersion")
     logInfo("Device", "brand: $brand")

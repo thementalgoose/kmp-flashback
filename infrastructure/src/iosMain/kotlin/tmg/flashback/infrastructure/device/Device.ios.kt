@@ -28,6 +28,8 @@ actual object Device {
         get() = false
     actual val isDebug: Boolean
         get() = false
+    actual val isInstrumented: Boolean
+        get() = false
 
     actual val platform: Platform
         get() = Platform.IOS
