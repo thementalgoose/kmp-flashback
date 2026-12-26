@@ -1,6 +1,6 @@
 package tmg.flashback.composeApp.firebase
 
-import cocoapods.FirebaseMessaging.FIRMessaging
+import swiftPMImport.tmg.flashback.composeApp.FIRMessaging
 import kotlinx.cinterop.ExperimentalForeignApi
 import org.koin.core.annotation.Single
 import tmg.flashback.infrastructure.log.logDebug

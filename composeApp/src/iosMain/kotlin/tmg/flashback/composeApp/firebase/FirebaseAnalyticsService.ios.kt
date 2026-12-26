@@ -1,8 +1,8 @@
 package tmg.flashback.composeApp.firebase
 
-import cocoapods.FirebaseAnalytics.FIRAnalytics
-import cocoapods.FirebaseAnalytics.kFIRParameterScreenClass
-import cocoapods.FirebaseAnalytics.kFIRParameterScreenName
+import swiftPMImport.tmg.flashback.composeApp.FIRAnalytics
+import swiftPMImport.tmg.flashback.composeApp.kFIRParameterScreenClass
+import swiftPMImport.tmg.flashback.composeApp.kFIRParameterScreenName
 import kotlinx.cinterop.ExperimentalForeignApi
 import org.koin.core.annotation.Single
 import tmg.flashback.analytics.firebase.FirebaseAnalyticsService
