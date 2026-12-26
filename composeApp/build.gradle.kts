@@ -49,32 +49,32 @@ kotlin {
         }
 
         pod("FirebaseCore") {
-            version = "~> 11.13"
+            version = "~> 12.19"
             extraOpts += listOf("-compiler-option", "-fmodules")
         }
 
         pod("FirebaseCrashlytics") {
-            version = "~> 11.13"
+            version = "~> 12.19"
             extraOpts += listOf("-compiler-option", "-fmodules")
         }
 
         pod("FirebaseRemoteConfig") {
-            version = "~> 11.13"
+            version = "~> 12.19"
             extraOpts += listOf("-compiler-option", "-fmodules")
         }
 
         pod("FirebaseMessaging") {
-            version = "~> 11.13"
+            version = "~> 12.19"
             extraOpts += listOf("-compiler-option", "-fmodules")
         }
 
         pod("FirebaseAnalytics") {
-            version = "~> 11.13"
+            version = "~> 12.19"
             extraOpts += listOf("-compiler-option", "-fmodules")
         }
 
         pod("FirebaseInstallations") {
-            version = "~> 11.13"
+            version = "~> 12.19"
             extraOpts += listOf("-compiler-option", "-fmodules")
         }
 
