@@ -1,5 +1,6 @@
 import org.jetbrains.compose.desktop.application.dsl.TargetFormat
-import org.jetbrains.kotlin.gradle.plugin.mpp.NativeBuildType
+
+group = "tmg.flashback"
 
 plugins {
     alias(libs.plugins.flashback.kotlinMultiplatform)
@@ -8,7 +9,6 @@ plugins {
     alias(libs.plugins.composeCompiler)
     alias(libs.plugins.kotlinSerialization)
     alias(libs.plugins.mokkery)
-    alias(libs.plugins.kotlinCocoapods)
 }
 
 val versionCodeProperty: Int = try {
@@ -32,58 +32,21 @@ kotlin {
 
     jvmToolchain(25)
 
-    cocoapods {
-        summary = "Flashback"
-        version = "1.0"
-        homepage = "https://flashback.pages.dev"
-        ios.deploymentTarget = "27.1"
+    swiftPMDependencies {
+        iosMinimumDeploymentTarget.set("27.1")
 
-        framework {
-            baseName = "ComposeApp"
-            isStatic = true
-
-            // Dependency export
-            // Uncomment and specify another project module if you have one:
-            // export(project(":<your other KMP module>"))
-            // transitiveExport = false // This is default.
-        }
-
-        pod("FirebaseCore") {
-            version = "~> 12.19"
-            extraOpts += listOf("-compiler-option", "-fmodules")
-        }
-
-        pod("FirebaseCrashlytics") {
-            version = "~> 12.19"
-            extraOpts += listOf("-compiler-option", "-fmodules")
-        }
-
-        pod("FirebaseRemoteConfig") {
-            version = "~> 12.19"
-            extraOpts += listOf("-compiler-option", "-fmodules")
-        }
-
-        pod("FirebaseMessaging") {
-            version = "~> 12.19"
-            extraOpts += listOf("-compiler-option", "-fmodules")
-        }
-
-        pod("FirebaseAnalytics") {
-            version = "~> 12.19"
-            extraOpts += listOf("-compiler-option", "-fmodules")
-        }
-
-        pod("FirebaseInstallations") {
-            version = "~> 12.19"
-            extraOpts += listOf("-compiler-option", "-fmodules")
-        }
-
-        podfile = project.file("../iosApp/Podfile")
-
-        xcodeConfigurationToNativeBuildType["Sandbox Debug"]=NativeBuildType.DEBUG
-        xcodeConfigurationToNativeBuildType["Sandbox Release"]=NativeBuildType.RELEASE
-        xcodeConfigurationToNativeBuildType["Production Debug"]=NativeBuildType.DEBUG
-        xcodeConfigurationToNativeBuildType["Production Release"]=NativeBuildType.RELEASE
+        swiftPackage(
+            url = url("https://github.com/firebase/firebase-ios-sdk.git"),
+            version = from("13.0.0"),
+            products = listOf(
+                product("FirebaseCore"),
+                product("FirebaseCrashlytics"),
+                product("FirebaseRemoteConfig"),
+                product("FirebaseMessaging"),
+                product("FirebaseAnalytics"),
+                product("FirebaseInstallations"),
+            )
+        )
     }
 
     sourceSets {
@@ -180,6 +143,7 @@ tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinJvmCompile>().configureEa
 
 compose.resources {
     publicResClass = true
+    packageOfResClass = "flashback.composeapp.generated.resources"
 }
 
 compose.desktop {

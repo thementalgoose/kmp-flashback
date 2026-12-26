@@ -1,7 +1,7 @@
 package tmg.flashback.composeApp.firebase
 
 import tmg.flashback.crashlytics.firebase.FirebaseCrashlyticsService
-import cocoapods.FirebaseCrashlytics.FIRCrashlytics
+import swiftPMImport.tmg.flashback.composeApp.FIRCrashlytics
 import kotlinx.cinterop.ExperimentalForeignApi
 import org.koin.core.annotation.Single
 import platform.Foundation.NSError

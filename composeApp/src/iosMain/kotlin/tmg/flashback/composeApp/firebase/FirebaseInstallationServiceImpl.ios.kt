@@ -1,6 +1,6 @@
 package tmg.flashback.composeApp.firebase
 
-import cocoapods.FirebaseInstallations.FIRInstallations
+import swiftPMImport.tmg.flashback.composeApp.FIRInstallations
 import kotlinx.cinterop.ExperimentalForeignApi
 import org.koin.core.annotation.Single
 import kotlin.coroutines.suspendCoroutine
