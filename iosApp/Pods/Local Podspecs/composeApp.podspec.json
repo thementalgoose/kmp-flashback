@@ -15,22 +15,22 @@
   },
   "dependencies": {
     "FirebaseAnalytics": [
-      "~> 11.13"
+      "~> 12.19"
     ],
     "FirebaseCore": [
-      "~> 11.13"
+      "~> 12.19"
     ],
     "FirebaseCrashlytics": [
-      "~> 11.13"
+      "~> 12.19"
     ],
     "FirebaseInstallations": [
-      "~> 11.13"
+      "~> 12.19"
     ],
     "FirebaseMessaging": [
-      "~> 11.13"
+      "~> 12.19"
     ],
     "FirebaseRemoteConfig": [
-      "~> 11.13"
+      "~> 12.19"
     ]
   },
   "xcconfig": {
