@@ -28,3 +28,4 @@ composeApp/flashback-database**
 .firebase/
 
 .sdkmanrc
+.swiftpm-locks/
