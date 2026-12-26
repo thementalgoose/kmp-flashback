@@ -9,6 +9,7 @@ name: Main
       - '**/*.kt'
       - '**/*.kts'
       - '**/*.xml'
+      - '**/*.swift'
       - '**/main.yml'
       - '**/gradle.properties'
 jobs:
@@ -18,4 +19,12 @@ jobs:
 
   ui-test:
     uses: ./.github/workflows/job-android-uitest.yml
+    secrets: inherit
+
+  ios-buildcheck:
+    uses: ./.github/workflows/job-ios-buildcheck.yml
+    secrets: inherit
+
+  android-build:
+    uses: ./.github/workflows/job-android-build.yml
     secrets: inherit
