@@ -9,6 +9,7 @@ name: Pull Request
       - '**/*.kt'
       - '**/*.kts'
       - '**/*.xml'
+      - '**/*.swift'
       - '**/wasmJsMain/**'
       - '**/pull-request.yml'
       - '**/gradle.properties'
@@ -27,4 +28,12 @@ jobs:
 
   deploy-wasmjs:
     uses: ./.github/workflows/job-wasmjs-deploy.yml
+    secrets: inherit
+
+  ios-buildcheck:
+    uses: ./.github/workflows/job-ios-buildcheck.yml
+    secrets: inherit
+
+  android-build:
+    uses: ./.github/workflows/job-android-build.yml
     secrets: inherit

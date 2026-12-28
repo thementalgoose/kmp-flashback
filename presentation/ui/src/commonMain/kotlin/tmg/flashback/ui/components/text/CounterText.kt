@@ -7,7 +7,7 @@ import androidx.compose.animation.ExperimentalAnimationApi
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
-import androidx.compose.animation.with
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
@@ -37,9 +37,9 @@ fun CounterText(
                     targetState = digit,
                     transitionSpec = {
                         if (targetState > initialState) {
-                            slideInVertically { -it } with slideOutVertically { it }
+                            slideInVertically { -it } togetherWith slideOutVertically { it }
                         } else {
-                            slideInVertically { it } with slideOutVertically { -it }
+                            slideInVertically { it } togetherWith slideOutVertically { -it }
                         }
                     }
                 ) { digit ->

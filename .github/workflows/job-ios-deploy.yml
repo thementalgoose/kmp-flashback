@@ -27,13 +27,8 @@ jobs:
       - name: Setup ruby & Bundler
         uses: ruby/setup-ruby@v1
         with:
-          ruby-version: '4.0.10'
+          ruby-version: '4.1.0'
           bundler-cache: true
-
-      - name: Setup Cocoapods
-        uses: maxim-lobanov/setup-cocoapods@v1
-        with:
-          podfile-path: iosApp/Podfile.lock
 
       - name: Install bundler
         run: gem install bundler
@@ -54,15 +49,6 @@ jobs:
           key: ${{ runner.os }}-gradle-${{ hashFiles('**/*.gradle*') }}-${{ hashFiles('**/*.toml*') }}
           restore-keys: |
             ${{ runner.os }}-gradle-
-
-      - name: Generate dummy framework
-        run: |
-          ./gradlew :composeApp:generateDummyFramework
-
-      - name: clean pod cache
-        run: |
-          cd iosApp
-          pod install
 
       - name: Environment variables
         env:

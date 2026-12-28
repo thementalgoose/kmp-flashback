@@ -99,7 +99,7 @@ platform :ios do
     match(type: "appstore", readonly: true)
     build_app(
       silent: options[:silent],
-      workspace: "iosApp.xcworkspace",
+      project: "iosApp.xcodeproj",
       scheme: "Production Release",
       export_options: {
         provisioningProfiles: {

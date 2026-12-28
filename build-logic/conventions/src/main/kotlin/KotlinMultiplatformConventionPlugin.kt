@@ -19,7 +19,9 @@ class KotlinMultiplatformConventionPlugin : Plugin<Project> {
 
             this.extensions.configure<KotlinMultiplatformAndroidLibraryTarget> {
                 compileSdk {
-                    version = release(libs.findVersion("android.compileSdk").get().toString().toInt())
+                    version = release(libs.findVersion("android.compileSdk").get().toString().toInt()) {
+                        minorApiLevel = libs.findVersion("android.compileSdkMinor").get().toString().toInt()
+                    }
                 }
                 minSdk {
                     version = release(libs.findVersion("android.minSdk").get().toString().toInt())

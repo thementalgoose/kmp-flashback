@@ -1,7 +1,7 @@
 package tmg.flashback.composeApp.firebase
 
-import cocoapods.FirebaseRemoteConfig.FIRRemoteConfig
-import cocoapods.FirebaseRemoteConfig.FIRRemoteConfigSettings
+import swiftPMImport.tmg.flashback.composeApp.FIRRemoteConfig
+import swiftPMImport.tmg.flashback.composeApp.FIRRemoteConfigSettings
 import kotlinx.cinterop.ExperimentalForeignApi
 import org.koin.core.annotation.Single
 import tmg.flashback.configuration.firebase.FirebaseRemoteConfigService
