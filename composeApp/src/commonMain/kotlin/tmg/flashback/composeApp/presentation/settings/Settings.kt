@@ -118,6 +118,10 @@ import flashback.presentation.localisation.generated.resources.settings_theme_ni
 import flashback.presentation.localisation.generated.resources.settings_theme_theme_default
 import flashback.presentation.localisation.generated.resources.settings_theme_theme_default_desc
 import flashback.presentation.localisation.generated.resources.settings_theme_theme_description
+import flashback.presentation.localisation.generated.resources.settings_theme_custom_primary
+import flashback.presentation.localisation.generated.resources.settings_theme_custom_secondary
+import flashback.presentation.localisation.generated.resources.settings_theme_theme_custom
+import flashback.presentation.localisation.generated.resources.settings_theme_theme_custom_desc
 import flashback.presentation.localisation.generated.resources.settings_theme_theme_material_you
 import flashback.presentation.localisation.generated.resources.settings_theme_theme_material_you_desc
 import flashback.presentation.localisation.generated.resources.settings_theme_theme_title
@@ -170,6 +174,19 @@ object Settings {
             _id = "theme_material_you",
             title = string.settings_theme_theme_material_you,
             subtitle = string.settings_theme_theme_material_you_desc
+        )
+        val ThemeCustom = Setting.Pref(
+            _id = "theme_custom",
+            title = string.settings_theme_theme_custom,
+            subtitle = string.settings_theme_theme_custom_desc
+        )
+        val CustomPrimary = Setting.Color(
+            _id = "theme_custom_primary",
+            title = string.settings_theme_custom_primary
+        )
+        val CustomSecondary = Setting.Color(
+            _id = "theme_custom_secondary",
+            title = string.settings_theme_custom_secondary
         )
     }
 
@@ -539,6 +556,12 @@ sealed class Setting(
         val subtitleString: String? = null,
         val subtitleResolver: (@Composable () -> String)? = null,
         val isBeta: Boolean = false,
+        val isEnabled: Boolean = true
+    ): Setting(_id)
+
+    data class Color(
+        private val _id: String,
+        val title: StringResource,
         val isEnabled: Boolean = true
     ): Setting(_id)
 }

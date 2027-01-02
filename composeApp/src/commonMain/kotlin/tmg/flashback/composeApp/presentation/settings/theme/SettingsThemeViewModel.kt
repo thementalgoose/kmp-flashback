@@ -1,5 +1,6 @@
 package tmg.flashback.composeApp.presentation.settings.theme
 
+import androidx.compose.ui.graphics.Color
 import androidx.lifecycle.ViewModel
 import flashback.presentation.localisation.generated.resources.Res.string
 import flashback.presentation.localisation.generated.resources.settings_restart_app_required
@@ -8,7 +9,10 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.update
 import tmg.flashback.analytics.usecases.LogEventUseCase
 import org.koin.core.annotation.KoinViewModel
+import tmg.flashback.style.BRAND_PRIMARY
+import tmg.flashback.style.BRAND_SECONDARY
 import tmg.flashback.style.theme.Theme
+import tmg.flashback.style.theme.toHex
 import tmg.flashback.style.theme.ThemeManager
 import tmg.flashback.ui.toasts.ToastManager
 
@@ -20,14 +24,32 @@ class SettingsThemeViewModel(
 ): ViewModel() {
 
     private val _uiState: MutableStateFlow<SettingsThemeUIState> = MutableStateFlow(
-        SettingsThemeUIState(theme = themeManager.currentTheme)
+        buildState()
     )
     val uiState: StateFlow<SettingsThemeUIState> = _uiState
 
     fun refresh() {
-        _uiState.update {
-            SettingsThemeUIState(theme = themeManager.currentTheme)
-        }
+        _uiState.update { buildState() }
+    }
+
+    private fun buildState() = SettingsThemeUIState(
+        theme = themeManager.currentTheme,
+        customPrimary = themeManager.customPrimary ?: BRAND_PRIMARY,
+        customSecondary = themeManager.customSecondary ?: BRAND_SECONDARY,
+    )
+
+    fun updateCustomPrimary(color: Color) {
+        logEventUseCase.logEvent("change_custom_primary", mapOf("color" to color.toHex()))
+        themeManager.customPrimary = color
+        refresh()
+        toastManager.showMessage(string.settings_restart_app_required)
+    }
+
+    fun updateCustomSecondary(color: Color) {
+        logEventUseCase.logEvent("change_custom_secondary", mapOf("color" to color.toHex()))
+        themeManager.customSecondary = color
+        refresh()
+        toastManager.showMessage(string.settings_restart_app_required)
     }
 
     fun updateSelection(theme: Theme) {
@@ -41,5 +63,6 @@ class SettingsThemeViewModel(
         get() = when (this) {
             Theme.Default -> "default"
             Theme.MaterialYou -> "material_you"
+            Theme.Custom -> "custom"
         }
 }

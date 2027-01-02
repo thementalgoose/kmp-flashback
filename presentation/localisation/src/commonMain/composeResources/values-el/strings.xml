@@ -453,6 +453,12 @@
     <string name="settings_theme_theme_default_desc">Προεπιλογή (απαιτεί επανεκκίνηση εφαρμογής)</string>
     <string name="settings_theme_theme_material_you">Material You</string>
     <string name="settings_theme_theme_material_you_desc">Material You (απαιτεί επανεκκίνηση εφαρμογής)</string>
+    <string name="settings_theme_theme_custom">Προσαρμοσμένο</string>
+    <string name="settings_theme_theme_custom_desc">Προσαρμοσμένο (απαιτεί επανεκκίνηση εφαρμογής)</string>
+    <string name="settings_theme_custom_title">Προσαρμοσμένα χρώματα</string>
+    <string name="settings_theme_custom_primary">Πρωτεύον</string>
+    <string name="settings_theme_custom_secondary">Δευτερεύον</string>
+    <string name="color_picker_title">Επιλέξτε χρώμα</string>
     <string name="settings_theme_theme_applied_later">Το θέμα σας θα εφαρμοστεί μετά την επανεκκίνηση της εφαρμογής</string>
     <string name="settings_theme_animation_speed_title">Ταχύτητα animation</string>
     <string name="settings_theme_animation_speed_description">Επιλέξτε την ταχύτητα των animated προβολών σε όλη την εφαρμογή.</string>

@@ -1,6 +1,7 @@
 package tmg.flashback.composeApp.presentation.settings
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -21,6 +22,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
@@ -136,6 +138,36 @@ fun SettingLink(
             )
             .then(defaultSettingModifier),
         content = { }
+    )
+}
+
+@Composable
+fun SettingColor(
+    item: Setting.Color,
+    color: Color,
+    itemClicked: (Setting.Color) -> Unit,
+    modifier: Modifier = Modifier,
+    isEnabled: Boolean = true,
+) {
+    SettingLink(
+        item = Setting.Pref(_id = item.id, title = item.title),
+        isEnabled = isEnabled,
+        modifier = modifier
+            .clickable(
+                role = Role.Button,
+                enabled = isEnabled,
+                onClick = { itemClicked(item) }
+            )
+            .then(defaultSettingModifier),
+        content = {
+            Box(
+                modifier = Modifier
+                    .size(width = 48.dp, height = 32.dp)
+                    .clip(RoundedCornerShape(AppTheme.dimens.radiusSmall))
+                    .background(color)
+                    .border(1.dp, AppTheme.colors.outline, RoundedCornerShape(AppTheme.dimens.radiusSmall))
+            )
+        }
     )
 }
 
@@ -487,6 +519,18 @@ private fun PreviewLinkDisabled() {
     ApplicationThemePreview {
         SettingLink(
             item = Settings.Theme.ThemeMaterialYou.copy(isEnabled = false),
+            itemClicked = { }
+        )
+    }
+}
+
+@PreviewTheme
+@Composable
+private fun PreviewColor() {
+    ApplicationThemePreview {
+        SettingColor(
+            item = Settings.Theme.CustomPrimary,
+            color = Color(0xFF0274D1),
             itemClicked = { }
         )
     }
