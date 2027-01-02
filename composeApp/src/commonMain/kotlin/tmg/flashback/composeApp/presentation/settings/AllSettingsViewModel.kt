@@ -21,7 +21,6 @@ class AllSettingsViewModel(
 
     private val _uiState: MutableStateFlow<AllSettingsUiState> = MutableStateFlow(AllSettingsUiState(
         isRssEnabled = isRssEnabledUseCase(),
-        isThemeChangeSupported = Device.isMonetThemeSupported,
         isWidgetsSupported = isWidgetsEnabledUseCase(),
         isInAppBrowserSupported = isInAppBrowserEnabledUseCase(),
     ))

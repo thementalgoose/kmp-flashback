@@ -9,6 +9,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.update
 import tmg.flashback.analytics.usecases.LogEventUseCase
 import org.koin.core.annotation.KoinViewModel
+import tmg.flashback.infrastructure.device.Device
 import tmg.flashback.style.BRAND_PRIMARY
 import tmg.flashback.style.BRAND_SECONDARY
 import tmg.flashback.style.theme.Theme
@@ -33,6 +34,7 @@ class SettingsThemeViewModel(
     }
 
     private fun buildState() = SettingsThemeUIState(
+        isMonetThemeEnabled = Device.isMonetThemeSupported,
         theme = themeManager.currentTheme,
         customPrimary = themeManager.customPrimary ?: BRAND_PRIMARY,
         customSecondary = themeManager.customSecondary ?: BRAND_SECONDARY,

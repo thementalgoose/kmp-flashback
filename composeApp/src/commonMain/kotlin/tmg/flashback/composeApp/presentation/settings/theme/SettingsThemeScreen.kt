@@ -96,13 +96,15 @@ private fun SettingsThemeScreen(
                     },
                     isChecked = uiState.theme == Default
                 )
-                SettingRadio(
-                    item = Settings.Theme.ThemeMaterialYou,
-                    itemClicked = {
-                        clickTheme(MaterialYou)
-                    },
-                    isChecked = uiState.theme == MaterialYou
-                )
+                if (uiState.isMonetThemeEnabled) {
+                    SettingRadio(
+                        item = Settings.Theme.ThemeMaterialYou,
+                        itemClicked = {
+                            clickTheme(MaterialYou)
+                        },
+                        isChecked = uiState.theme == MaterialYou
+                    )
+                }
                 SettingRadio(
                     item = Settings.Theme.ThemeCustom,
                     itemClicked = {
