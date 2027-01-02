@@ -146,6 +146,7 @@ fun WeekendScreenTab(
     selectQualifyingType: (QualifyingSortType) -> Unit,
     refresh: () -> Unit,
 ) {
+    val hazeState = rememberHazeState()
     Box(
         modifier = Modifier.fillMaxSize()
     ) {
@@ -225,8 +226,6 @@ fun WeekendScreenTab(
                         }
                     )
                 }
-
-                val hazeState = rememberHazeState()
 
                 LazyColumn(
                     contentPadding = masterPadding,
