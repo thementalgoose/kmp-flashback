@@ -74,6 +74,8 @@ import tmg.flashback.ui.components.tyres.TyreBottomSheet
 import tmg.flashback.ui.navigation.FloatingHorizontalNavigationBar
 import tmg.flashback.ui.navigation.NavigationItem
 import tmg.flashback.ui.navigation.appBarMaximumHeight
+import dev.chrisbanes.haze.hazeSource
+import dev.chrisbanes.haze.rememberHazeState
 
 @Composable
 fun WeekendScreen(
@@ -224,9 +226,13 @@ fun WeekendScreenTab(
                     )
                 }
 
+                val hazeState = rememberHazeState()
+
                 LazyColumn(
                     contentPadding = masterPadding,
-                    modifier = Modifier.fillMaxSize()
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .hazeSource(state = hazeState)
                 ) {
                     addHeader(
                         actionUpClicked = actionUpClicked,
@@ -321,6 +327,7 @@ fun WeekendScreenTab(
                     .align(Alignment.BottomCenter)
                     .padding(bottom = paddingValues.calculateBottomPadding() + AppTheme.dimens.medium),
                 list = navigationItems,
+                hazeState = hazeState,
                 itemClicked = {
                     val tab = it.id.toEnum<WeekendTabs> { it.id }
                     if (tab != null) {

@@ -39,6 +39,9 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation3.runtime.rememberNavBackStack
+import dev.chrisbanes.haze.HazeState
+import dev.chrisbanes.haze.hazeSource
+import dev.chrisbanes.haze.rememberHazeState
 import flashback.presentation.localisation.generated.resources.Res.string
 import flashback.presentation.localisation.generated.resources.feature_banner_soft_upgrade
 import flashback.presentation.localisation.generated.resources.feature_banner_soft_upgrade_prompt
@@ -116,6 +119,7 @@ fun AppContent(
 
     val coroutineScope = rememberCoroutineScope()
     val snackbarHostState = remember { SnackbarHostState() }
+    val hazeState = rememberHazeState()
 
     // Soft upgrade
     snackbarHostState.SoftUpgrade(
@@ -165,6 +169,7 @@ fun AppContent(
                 backStack = backStack,
                 modifier = Modifier
                     .weight(1f)
+                    .hazeSource(state = hazeState)
             )
         }
 
@@ -185,6 +190,7 @@ fun AppContent(
             showFloatingBar = showFloatingBar,
             easterEggs = appNavigationUiState.value.easterEggs,
             screen = appNavigationUiState.value.screen,
+            hazeState = hazeState,
             itemClicked = {
                 backStack.appendMaster(it)
             }
@@ -243,6 +249,7 @@ private fun BoxScope.BottomNav(
     showFloatingBar: Boolean,
     easterEggs: AppNavigationEasterEggs,
     screen: Screen?,
+    hazeState: HazeState,
     itemClicked: (Screen) -> Unit
 ) {
     val bottomNavPadding = AppTheme.dimens.medium
@@ -266,6 +273,7 @@ private fun BoxScope.BottomNav(
                 .padding(horizontal = AppTheme.dimens.medium)
                 .padding(bottom = systemNavigationBarHeight + bottomNavPadding),
             list = items,
+            hazeState = hazeState,
             itemClicked = { item ->
                 val menuItem = item.id.toEnum<MenuItem> { it.key } ?: return@FloatingHorizontalNavigationBar
                 val screen = menuItem.toScreen() ?: return@FloatingHorizontalNavigationBar
