@@ -156,7 +156,8 @@ fun WeekendScreenTab(
             windowSizeClass = windowSizeClass,
             modifier = Modifier
                 .fillMaxSize()
-                .hazeSource(state = hazeState),
+                .hazeSource(state = hazeState)
+                .background(AppTheme.colors.surface),
             content = {
                 // Add custom padding for nav bar
                 val direction = LocalLayoutDirection.current

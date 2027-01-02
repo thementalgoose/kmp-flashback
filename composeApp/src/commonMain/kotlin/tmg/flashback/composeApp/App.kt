@@ -254,14 +254,16 @@ private fun BoxScope.BottomNav(
 ) {
     val bottomNavPadding = AppTheme.dimens.medium
     val systemNavigationBarHeight = WindowInsets.safeDrawing.asPaddingValues().calculateBottomPadding()
+    val hiddenOffset = floatingHorizontalNavHeight + systemNavigationBarHeight + bottomNavPadding
     val bottomNavPosition = animateDpAsState(
         targetValue = when ((navigationType == BottomNav) && showFloatingBar) {
             true -> 0.dp
-            false -> floatingHorizontalNavHeight + systemNavigationBarHeight + bottomNavPadding
+            false -> hiddenOffset
         },
         label = "BottomNavPosition"
     )
     if (navigationType == BottomNav) {
+        val isVisible = showFloatingBar || bottomNavPosition.value < hiddenOffset
         val screen = screen
         val items = generateFloatingNavItems(screen)
         FloatingHorizontalNavigationBar(
@@ -273,7 +275,7 @@ private fun BoxScope.BottomNav(
                 .padding(horizontal = AppTheme.dimens.medium)
                 .padding(bottom = systemNavigationBarHeight + bottomNavPadding),
             list = items,
-            hazeState = hazeState,
+            hazeState = if (isVisible) hazeState else null,
             itemClicked = { item ->
                 val menuItem = item.id.toEnum<MenuItem> { it.key } ?: return@FloatingHorizontalNavigationBar
                 val screen = menuItem.toScreen() ?: return@FloatingHorizontalNavigationBar
