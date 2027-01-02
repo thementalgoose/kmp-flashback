@@ -126,7 +126,7 @@ internal data class SnowflakesState(
 
 private val snowflakePaintDark = Paint().apply {
     isAntiAlias = true
-    color = Color.White.copy(alpha = 0.1f)
+    color = Color.White.copy(alpha = 0.2f)
     style = PaintingStyle.Fill
 }
 private val snowflakePaintLight = Paint().apply {
