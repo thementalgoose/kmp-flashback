@@ -25,7 +25,8 @@ class MainActivity : BaseActivity(), SplashScreen.KeepOnScreenCondition {
 
     private val themeManager: ThemeManager by inject()
     private val theme = when (themeManager.currentTheme) {
-        Theme.Default -> R.style.FlashbackAppTheme_Default
+        Theme.Default,
+        Theme.Custom -> R.style.FlashbackAppTheme_Default
         Theme.MaterialYou -> R.style.FlashbackAppTheme_MaterialYou
     }
 

@@ -16,7 +16,8 @@ import tmg.flashback.style.theme.Theme
 
 actual fun getColours(theme: Theme): ThemeColours {
     return when (theme) {
-        Theme.Default -> {
+        Theme.Default,
+        Theme.Custom -> {
             Log.i("Theme", "Applying regular theme ($theme)")
             ThemeColours(
                 lightColours = lightColours,
