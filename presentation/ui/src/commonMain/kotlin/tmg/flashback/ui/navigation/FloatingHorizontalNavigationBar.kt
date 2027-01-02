@@ -35,10 +35,10 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.dropShadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.shadow.Shadow
-import dev.chrisbanes.haze.HazeColorEffect
 import dev.chrisbanes.haze.HazeInput
 import dev.chrisbanes.haze.HazeState
 import dev.chrisbanes.haze.blur.HazeBlurStyle
+import dev.chrisbanes.haze.blur.HazeColorEffect
 import dev.chrisbanes.haze.blur.hazeBlur
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.role
@@ -96,6 +96,7 @@ fun FloatingHorizontalNavigationBar(
                                 HazeColorEffect.tint(surfaceNav.copy(alpha = 0.72f))
                             )
                         )
+                        fallbackColorEffect(HazeColorEffect.tint(surfaceNav.copy(alpha = 0.95f)))
                     }
                 )
             } else {
