@@ -8,7 +8,7 @@ import dev.mokkery.matcher.any
 import dev.mokkery.mock
 import dev.mokkery.verify
 import flashback.presentation.localisation.generated.resources.Res.string
-import flashback.presentation.localisation.generated.resources.settings_restart_app_required
+import flashback.presentation.localisation.generated.resources.settings_theme_restart_may_be_required
 import kotlinx.coroutines.test.runTest
 import tmg.flashback.analytics.usecases.LogEventUseCase
 import androidx.compose.ui.graphics.Color
@@ -91,7 +91,7 @@ internal class SettingsThemeViewModelTest {
 
             verify {
                 mockThemeManager.currentTheme = MaterialYou
-                mockToastManager.showMessage(string.settings_restart_app_required)
+                mockToastManager.showMessage(string.settings_theme_restart_may_be_required)
                 mockLogEventUseCase.logEvent(any(), any())
             }
         }

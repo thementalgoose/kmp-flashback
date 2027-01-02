@@ -87,13 +87,13 @@ import tmg.flashback.xr.LocalXR
 fun App() {
     val appNavigationViewModel: AppNavigationViewModel = koinViewModel()
 
-    val toastBackground: Color = AppTheme.colors.primaryContainer
-    val toastForeground: Color = AppTheme.colors.onPrimaryContainer
-    LaunchedEffect(toastBackground, toastForeground) {
-        appNavigationViewModel.updateToastColors(toastBackground, toastForeground)
-    }
-
     ApplicationTheme {
+        val toastBackground: Color = AppTheme.colors.primaryContainer
+        val toastForeground: Color = AppTheme.colors.onPrimaryContainer
+        LaunchedEffect(toastBackground, toastForeground) {
+            appNavigationViewModel.updateToastColors(toastBackground, toastForeground)
+        }
+
         AppContent(
             appNavigationViewModel = appNavigationViewModel
         )

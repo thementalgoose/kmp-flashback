@@ -3,6 +3,7 @@ package tmg.flashback.style.theme
 import dev.mokkery.MockMode.autoUnit
 import dev.mokkery.answering.returns
 import dev.mokkery.every
+import dev.mokkery.matcher.any
 import dev.mokkery.mock
 import dev.mokkery.verify
 import org.junit.jupiter.params.ParameterizedTest
@@ -24,6 +25,7 @@ internal class ThemeManagerTest {
     private val mockPreferenceManager: PreferenceManager = mock(autoUnit)
 
     private fun initUnderTest() {
+        every { mockPreferenceManager.getString(any()) } returns null
         underTest = ThemeManagerImpl(
             preferenceManager = mockPreferenceManager
         )
@@ -138,6 +140,21 @@ internal class ThemeManagerTest {
         assertTrue(data.light.primaryInverse.luminance() > primary.luminance())
         assertTrue(data.dark.primaryContainer.luminance() < primary.luminance())
         assertTrue(data.dark.primaryInverse.luminance() < primary.luminance())
+    }
+
+    @Test
+    fun `themeState emits updates when theme and custom colours change`() {
+        initUnderTest()
+        assertEquals(ThemeState(Theme.Default, null, null), underTest.themeState.value)
+
+        underTest.currentTheme = Theme.Custom
+        assertEquals(ThemeState(Theme.Custom, null, null), underTest.themeState.value)
+
+        val primary = Color(0xFF0274D1)
+        val secondary = Color(0xFF00E2E4)
+        underTest.customPrimary = primary
+        underTest.customSecondary = secondary
+        assertEquals(ThemeState(Theme.Custom, primary, secondary), underTest.themeState.value)
     }
 
     companion object {

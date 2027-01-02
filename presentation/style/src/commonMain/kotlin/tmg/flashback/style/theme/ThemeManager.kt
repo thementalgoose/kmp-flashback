@@ -2,13 +2,25 @@ package tmg.flashback.style.theme
 
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
 import org.koin.core.annotation.Single
 import tmg.flashback.infrastructure.extensions.toEnum
 import tmg.flashback.preferences.manager.PreferenceManager
 import tmg.flashback.style.textDark
 import tmg.flashback.style.textLight
 
+data class ThemeState(
+    val theme: Theme,
+    val customPrimary: Color?,
+    val customSecondary: Color?,
+)
+
 interface ThemeManager {
+    val themeState: StateFlow<ThemeState>
+
     var currentTheme: Theme
     var currentNightMode: NightMode
     var customPrimary: Color?
@@ -53,12 +65,22 @@ internal class ThemeManagerImpl(
             NightMode.NIGHT -> "NIGHT"
         }
 
+    private val _themeState = MutableStateFlow(readThemeState())
+    override val themeState: StateFlow<ThemeState> = _themeState.asStateFlow()
+
+    private fun readThemeState() = ThemeState(
+        theme = currentTheme,
+        customPrimary = customPrimary,
+        customSecondary = customSecondary,
+    )
+
     override var currentTheme: Theme
         get() = preferenceManager.getString(PREFERENCE_THEME)
             ?.toEnum<Theme>() { it.saveKey }
             ?: Theme.Default
         set(value) {
             preferenceManager.save(PREFERENCE_THEME, value.saveKey)
+            _themeState.update { it.copy(theme = value) }
         }
 
     override var currentNightMode: NightMode
@@ -73,13 +95,19 @@ internal class ThemeManagerImpl(
     override var customPrimary: Color?
         get() = preferenceManager.getString(PREFERENCE_THEME_CUSTOM_PRIMARY)?.toColorOrNull()
         set(value) {
-            if (value != null) preferenceManager.save(PREFERENCE_THEME_CUSTOM_PRIMARY, value.toHex())
+            if (value != null) {
+                preferenceManager.save(PREFERENCE_THEME_CUSTOM_PRIMARY, value.toHex())
+                _themeState.update { it.copy(customPrimary = value) }
+            }
         }
 
     override var customSecondary: Color?
         get() = preferenceManager.getString(PREFERENCE_THEME_CUSTOM_SECONDARY)?.toColorOrNull()
         set(value) {
-            if (value != null) preferenceManager.save(PREFERENCE_THEME_CUSTOM_SECONDARY, value.toHex())
+            if (value != null) {
+                preferenceManager.save(PREFERENCE_THEME_CUSTOM_SECONDARY, value.toHex())
+                _themeState.update { it.copy(customSecondary = value) }
+            }
         }
 
     override fun getCustomThemeData(primary: Color, secondary: Color): ThemeData {

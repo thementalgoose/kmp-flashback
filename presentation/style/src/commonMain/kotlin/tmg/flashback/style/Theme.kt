@@ -5,6 +5,8 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.ReadOnlyComposable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import org.koin.compose.koinInject
 import tmg.flashback.infrastructure.log.logDebug
@@ -41,7 +43,8 @@ fun ApplicationTheme(
     content: @Composable () -> Unit
 ) {
     val themeManager = koinInject<ThemeManager>()
-    val theme = themeManager.currentTheme
+    val themeState by themeManager.themeState.collectAsState()
+    val theme = themeState.theme
 
     logDebug("Theme", "Theme: $theme")
     logDebug("Theme", "DarkMode: ${!LocalDarkMode.current}")
@@ -56,8 +59,8 @@ fun ApplicationTheme(
 
     val customThemeData = if (theme == Theme.Custom) {
         themeManager.getCustomThemeData(
-            primary = themeManager.customPrimary ?: BRAND_PRIMARY,
-            secondary = themeManager.customSecondary ?: BRAND_SECONDARY
+            primary = themeState.customPrimary ?: BRAND_PRIMARY,
+            secondary = themeState.customSecondary ?: BRAND_SECONDARY
         )
     } else null
 

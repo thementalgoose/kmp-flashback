@@ -3,7 +3,7 @@ package tmg.flashback.composeApp.presentation.settings.theme
 import androidx.compose.ui.graphics.Color
 import androidx.lifecycle.ViewModel
 import flashback.presentation.localisation.generated.resources.Res.string
-import flashback.presentation.localisation.generated.resources.settings_restart_app_required
+import flashback.presentation.localisation.generated.resources.settings_theme_restart_may_be_required
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.update
@@ -44,21 +44,21 @@ class SettingsThemeViewModel(
         logEventUseCase.logEvent("change_custom_primary", mapOf("color" to color.toHex()))
         themeManager.customPrimary = color
         refresh()
-        toastManager.showMessage(string.settings_restart_app_required)
+        toastManager.showMessage(string.settings_theme_restart_may_be_required)
     }
 
     fun updateCustomSecondary(color: Color) {
         logEventUseCase.logEvent("change_custom_secondary", mapOf("color" to color.toHex()))
         themeManager.customSecondary = color
         refresh()
-        toastManager.showMessage(string.settings_restart_app_required)
+        toastManager.showMessage(string.settings_theme_restart_may_be_required)
     }
 
     fun updateSelection(theme: Theme) {
         logEventUseCase.logEvent("change_appearance", mapOf("theme" to theme.label))
         themeManager.currentTheme = theme
         refresh()
-        toastManager.showMessage(string.settings_restart_app_required)
+        toastManager.showMessage(string.settings_theme_restart_may_be_required)
     }
 
     private val Theme.label: String
