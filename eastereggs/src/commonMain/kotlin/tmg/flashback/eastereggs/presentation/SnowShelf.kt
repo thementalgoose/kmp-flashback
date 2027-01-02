@@ -33,12 +33,12 @@ import tmg.flashback.infrastructure.device.Device
  * height, evenly spaced across the width. 0 is the top of the shelf, 1 is the bottom.
  */
 val defaultSnowShelfTop: List<Float> = listOf(
-    0.45f, 0.30f, 0.50f, 0.35f, 0.55f, 0.30f, 0.45f, 0.35f, 0.50f, 0.40f
+    0.45f, 0.30f, 0.50f, 0.35f, 0.37f, 0.30f, 0.45f, 0.35f, 0.35f, 0.40f
 )
 
 /** Default wave for the bottom edge of the snow, same format as [defaultSnowShelfTop]. */
 val defaultSnowShelfBottom: List<Float> = listOf(
-    0.85f, 0.75f, 0.90f, 0.80f, 1.00f, 0.80f, 0.90f, 0.75f, 0.95f, 0.85f
+    0.85f, 0.82f, 0.90f, 0.75f, 0.96f, 0.93f, 0.98f, 0.88f, 0.95f, 0.85f
 )
 
 private val snowColor = Color.White
