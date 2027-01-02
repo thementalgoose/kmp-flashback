@@ -7,6 +7,7 @@ import androidx.compose.material3.surfaceColorAtElevation
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
+import tmg.flashback.style.theme.ThemeColorSet
 
 
 val BRAND_PRIMARY = Color(0xFF0274D1)
@@ -377,4 +378,21 @@ fun AppColors.dynamic(colorScheme: ColorScheme, isLightMode: Boolean) = copy(
         false -> colorScheme.background
     },
     systemNavigationBarColor = colorScheme.surfaceColorAtElevation(6.dp)
+)
+
+fun AppColors.custom(colorSet: ThemeColorSet) = copy(
+    primary = colorSet.primary,
+    primaryInverse = colorSet.primaryInverse,
+    onPrimary = colorSet.onPrimary,
+    secondary = colorSet.secondary,
+    onSecondary = colorSet.onSecondary,
+    tertiary = colorSet.tertiary,
+    onTertiary = colorSet.onTertiary,
+
+    primaryContainer = colorSet.primaryContainer,
+    onPrimaryContainer = colorSet.onPrimaryContainer,
+    secondaryContainer = colorSet.secondaryContainer,
+    onSecondaryContainer = colorSet.onSecondaryContainer,
+    tertiaryContainer = colorSet.tertiaryContainer,
+    onTertiaryContainer = colorSet.onTertiaryContainer,
 )

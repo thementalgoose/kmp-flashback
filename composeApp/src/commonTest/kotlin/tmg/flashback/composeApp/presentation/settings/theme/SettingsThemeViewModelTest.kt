@@ -8,9 +8,11 @@ import dev.mokkery.matcher.any
 import dev.mokkery.mock
 import dev.mokkery.verify
 import flashback.presentation.localisation.generated.resources.Res.string
-import flashback.presentation.localisation.generated.resources.settings_restart_app_required
+import flashback.presentation.localisation.generated.resources.settings_theme_restart_may_be_required
 import kotlinx.coroutines.test.runTest
 import tmg.flashback.analytics.usecases.LogEventUseCase
+import androidx.compose.ui.graphics.Color
+import tmg.flashback.style.theme.Theme.Custom
 import tmg.flashback.style.theme.Theme.Default
 import tmg.flashback.style.theme.Theme.MaterialYou
 import tmg.flashback.style.theme.ThemeManager
@@ -34,8 +36,42 @@ internal class SettingsThemeViewModelTest {
         )
     }
 
+    private fun stubDefaults() {
+        every { mockThemeManager.customPrimary } returns null
+        every { mockThemeManager.customSecondary } returns null
+    }
+
+    @Test
+    fun `updating custom primary saves colour`() = runTest {
+        stubDefaults()
+        every { mockThemeManager.currentTheme } returns Custom
+        initUnderTest()
+
+        underTest.updateCustomPrimary(Color(0xFF123456))
+
+        verify {
+            mockThemeManager.customPrimary = Color(0xFF123456)
+            mockLogEventUseCase.logEvent(any(), any())
+        }
+    }
+
+    @Test
+    fun `updating custom secondary saves colour`() = runTest {
+        stubDefaults()
+        every { mockThemeManager.currentTheme } returns Custom
+        initUnderTest()
+
+        underTest.updateCustomSecondary(Color(0xFF654321))
+
+        verify {
+            mockThemeManager.customSecondary = Color(0xFF654321)
+            mockLogEventUseCase.logEvent(any(), any())
+        }
+    }
+
     @Test
     fun `theme state is populated from theme manager`() = runTest {
+        stubDefaults()
         every { mockThemeManager.currentTheme } returns Default
         initUnderTest()
         underTest.uiState.test {
@@ -45,6 +81,7 @@ internal class SettingsThemeViewModelTest {
 
     @Test
     fun `updating theme saves state`() = runTest {
+        stubDefaults()
         every { mockThemeManager.currentTheme } returns MaterialYou
         initUnderTest()
         underTest.uiState.test {
@@ -54,7 +91,7 @@ internal class SettingsThemeViewModelTest {
 
             verify {
                 mockThemeManager.currentTheme = MaterialYou
-                mockToastManager.showMessage(string.settings_restart_app_required)
+                mockToastManager.showMessage(string.settings_theme_restart_may_be_required)
                 mockLogEventUseCase.logEvent(any(), any())
             }
         }

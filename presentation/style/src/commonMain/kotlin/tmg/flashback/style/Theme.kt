@@ -5,12 +5,15 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.ReadOnlyComposable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import org.koin.compose.koinInject
 import tmg.flashback.infrastructure.log.logDebug
 import tmg.flashback.style.theme.LocalDarkMode
 import tmg.flashback.style.theme.NightMode
 import tmg.flashback.style.theme.Theme
+import tmg.flashback.style.theme.ThemeData
 import tmg.flashback.style.theme.ThemeManager
 import tmg.flashback.style.theme.customLightMode
 import tmg.flashback.xr.LocalXR
@@ -40,7 +43,8 @@ fun ApplicationTheme(
     content: @Composable () -> Unit
 ) {
     val themeManager = koinInject<ThemeManager>()
-    val theme = themeManager.currentTheme
+    val themeState by themeManager.themeState.collectAsState()
+    val theme = themeState.theme
 
     logDebug("Theme", "Theme: $theme")
     logDebug("Theme", "DarkMode: ${!LocalDarkMode.current}")
@@ -53,6 +57,13 @@ fun ApplicationTheme(
 
     AppTheme.appTheme = theme
 
+    val customThemeData = if (theme == Theme.Custom) {
+        themeManager.getCustomThemeData(
+            primary = themeState.customPrimary ?: BRAND_PRIMARY,
+            secondary = themeState.customSecondary ?: BRAND_SECONDARY
+        )
+    } else null
+
     CompositionLocalProvider(
         LocalDarkMode provides customLightMode,
         LocalXR provides xr()
@@ -62,6 +73,7 @@ fun ApplicationTheme(
             ApplicationTheme(
                 isLight = LocalDarkMode.current,
                 theme = theme,
+                customThemeData = customThemeData,
                 content = content
             )
         }
@@ -73,15 +85,20 @@ fun ApplicationTheme(
     isLight: Boolean,
     theme: Theme,
     xr: XR = xr(),
+    customThemeData: ThemeData? = null,
     content: @Composable () -> Unit
 ) {
     val appColours = getColours(theme)
-    val colors = when (isLight) {
+    val baseColors = when (isLight) {
         true -> appColours.lightColours
         false -> appColours.darkColours
     }
-
-    LocalColors.provides(colors)
+    val colors = when {
+        theme == Theme.Custom && customThemeData != null -> baseColors.custom(
+            if (isLight) customThemeData.light else customThemeData.dark
+        )
+        else -> baseColors
+    }
 
     CompositionLocalProvider(
         LocalColors provides colors,

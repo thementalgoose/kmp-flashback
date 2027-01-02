@@ -97,12 +97,10 @@ private fun AllSettingsScreen(
                     item = Settings.DarkModeCategory,
                     itemClicked = { navigateToSubScreen(NavSettingsDarkMode) }
                 )
-                if (uiState.isThemeChangeSupported) {
-                    SettingCategory(
-                        item = Settings.ThemeCategory,
-                        itemClicked = { navigateToSubScreen(NavSettingsTheme) }
-                    )
-                }
+                SettingCategory(
+                    item = Settings.ThemeCategory,
+                    itemClicked = { navigateToSubScreen(NavSettingsTheme) }
+                )
             }
         )
 
