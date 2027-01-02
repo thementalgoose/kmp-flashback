@@ -8,7 +8,13 @@ import dev.mokkery.verify
 import org.junit.jupiter.params.ParameterizedTest
 import org.junit.jupiter.params.provider.EnumSource
 import tmg.flashback.preferences.manager.PreferenceManager
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
+import tmg.flashback.style.textDark
+import tmg.flashback.style.textLight
 import kotlin.test.Test
+import kotlin.test.assertNull
+import kotlin.test.assertTrue
 import kotlin.test.assertEquals
 
 internal class ThemeManagerTest {
@@ -27,6 +33,7 @@ internal class ThemeManagerTest {
         get() = when (this) {
             Theme.Default -> "default"
             Theme.MaterialYou -> "material_you"
+            Theme.Custom -> "custom"
         }
 
     private val NightMode.expectedSaveKey: String
@@ -79,6 +86,58 @@ internal class ThemeManagerTest {
         verify {
             mockPreferenceManager.save(EXPECTED_PREFERENCE_NIGHT_MODE, NightMode.NIGHT.expectedSaveKey)
         }
+    }
+
+    @Test
+    fun `saving custom primary saves hex`() {
+        initUnderTest()
+        underTest.customPrimary = Color(0xFF0274D1)
+
+        verify {
+            mockPreferenceManager.save("THEME_CUSTOM_PRIMARY", "#0274D1")
+        }
+    }
+
+    @Test
+    fun `saving custom secondary saves hex`() {
+        initUnderTest()
+        underTest.customSecondary = Color(0xFF00E2E4)
+
+        verify {
+            mockPreferenceManager.save("THEME_CUSTOM_SECONDARY", "#00E2E4")
+        }
+    }
+
+    @Test
+    fun `getting custom colours parses hex`() {
+        initUnderTest()
+        every { mockPreferenceManager.getString("THEME_CUSTOM_PRIMARY") } returns "#0274D1"
+        every { mockPreferenceManager.getString("THEME_CUSTOM_SECONDARY") } returns null
+
+        assertEquals(Color(0xFF0274D1), underTest.customPrimary)
+        assertNull(underTest.customSecondary)
+    }
+
+    @Test
+    fun `custom theme data uses contrast text colours`() {
+        initUnderTest()
+        val data = underTest.getCustomThemeData(primary = Color(0xFFFFFF00), secondary = Color(0xFF000080))
+
+        assertEquals(textDark, data.light.onPrimary)
+        assertEquals(textLight, data.light.onSecondary)
+        assertEquals(Color(0xFFFFFF00), data.dark.primary)
+    }
+
+    @Test
+    fun `custom theme data container and inverse shift lightness`() {
+        initUnderTest()
+        val primary = Color(0xFF0274D1)
+        val data = underTest.getCustomThemeData(primary = primary, secondary = Color(0xFF00E2E4))
+
+        assertTrue(data.light.primaryContainer.luminance() > primary.luminance())
+        assertTrue(data.light.primaryInverse.luminance() > primary.luminance())
+        assertTrue(data.dark.primaryContainer.luminance() < primary.luminance())
+        assertTrue(data.dark.primaryInverse.luminance() < primary.luminance())
     }
 
     companion object {
