@@ -37,6 +37,8 @@ import org.jetbrains.compose.resources.stringResource
 import tmg.flashback.style.AppTheme
 import tmg.flashback.style.ApplicationThemePreview
 import tmg.flashback.style.preview.PreviewTheme
+import tmg.flashback.style.text.TextHeadline1
+import tmg.flashback.style.text.TextHeadline2
 import tmg.flashback.style.text.TextHeadline3
 
 /**
@@ -113,7 +115,7 @@ private fun ColorPicker(
                 vertical = AppTheme.dimens.small
             )
     ) {
-        TextHeadline3(
+        TextHeadline1(
             text = title,
             modifier = Modifier.padding(bottom = AppTheme.dimens.medium)
         )
