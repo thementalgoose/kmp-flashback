@@ -154,6 +154,9 @@ fun WeekendScreenTab(
             isLoading = isLoading,
             onRefresh = refresh,
             windowSizeClass = windowSizeClass,
+            modifier = Modifier
+                .fillMaxSize()
+                .hazeSource(state = hazeState),
             content = {
                 // Add custom padding for nav bar
                 val direction = LocalLayoutDirection.current
@@ -229,9 +232,7 @@ fun WeekendScreenTab(
 
                 LazyColumn(
                     contentPadding = masterPadding,
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .hazeSource(state = hazeState)
+                    modifier = Modifier.fillMaxSize()
                 ) {
                     addHeader(
                         actionUpClicked = actionUpClicked,
