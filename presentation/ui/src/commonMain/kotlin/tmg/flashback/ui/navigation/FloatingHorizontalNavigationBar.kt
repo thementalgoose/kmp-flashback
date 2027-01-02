@@ -30,13 +30,16 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.BlurredEdgeTreatment
 import androidx.compose.ui.draw.alpha
-import androidx.compose.ui.draw.blur
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.dropShadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.shadow.Shadow
+import dev.chrisbanes.haze.HazeColorEffect
+import dev.chrisbanes.haze.HazeInput
+import dev.chrisbanes.haze.HazeState
+import dev.chrisbanes.haze.blur.HazeBlurStyle
+import dev.chrisbanes.haze.blur.hazeBlur
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.selected
@@ -66,22 +69,38 @@ fun FloatingHorizontalNavigationBar(
     list: List<NavigationItem>,
     itemClicked: (NavigationItem) -> Unit,
     modifier: Modifier = Modifier,
+    hazeState: HazeState? = null,
 ) {
+    val surfaceNav = AppTheme.colors.surfaceNav
     BoxWithConstraints(
         modifier = modifier
             .fillMaxWidth()
             .height(floatingHorizontalNavHeight)
     ) {
+        val backgroundModifier = Modifier
+            .matchParentSize()
+            .dropShadow(
+                shape = RoundedCornerShape(100.dp),
+                shadow = Shadow(radius = 16.dp, color = Color.Black.copy(alpha = 0.2f))
+            )
+            .clip(RoundedCornerShape(100.dp))
         Box(
-            modifier = Modifier
-                .matchParentSize()
-                .dropShadow(
-                    shape = RoundedCornerShape(100.dp),
-                    shadow = Shadow(radius = 16.dp, color = Color.Black.copy(alpha = 0.2f))
+            modifier = if (hazeState != null) {
+                backgroundModifier.hazeBlur(
+                    input = HazeInput.Sources(hazeState),
+                    style = HazeBlurStyle {
+                        blurRadius(16.dp)
+                        noiseFactor(0.12f)
+                        colorEffects(
+                            listOf(
+                                HazeColorEffect.tint(surfaceNav.copy(alpha = 0.72f))
+                            )
+                        )
+                    }
                 )
-                .clip(RoundedCornerShape(100.dp))
-                .background(AppTheme.colors.surfaceNav.copy(alpha = 0.95f))
-                .blur(radius = 8.dp)
+            } else {
+                backgroundModifier.background(surfaceNav.copy(alpha = 0.95f))
+            }
         )
         val showLabels = (horizontalWidthThreshold * list.size) < minWidth
         Row(
