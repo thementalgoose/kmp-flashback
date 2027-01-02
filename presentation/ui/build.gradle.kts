@@ -34,6 +34,8 @@ kotlin {
             implementation(projects.infrastructure)
 
             implementation(libs.cmptoast)
+            api(libs.haze)
+            implementation(libs.haze.blur)
         }
 
         commonTest.dependencies {

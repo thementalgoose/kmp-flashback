@@ -134,7 +134,7 @@ enum class MenuIcons(
     );
 
     fun isNow(now: LocalDate = LocalDate.now()): Boolean {
-        for ((start, end) in dateRanges) {
+        for ([start, end] in dateRanges) {
             if (now in start..end) {
                 return true
             }

@@ -74,6 +74,8 @@ import tmg.flashback.ui.components.tyres.TyreBottomSheet
 import tmg.flashback.ui.navigation.FloatingHorizontalNavigationBar
 import tmg.flashback.ui.navigation.NavigationItem
 import tmg.flashback.ui.navigation.appBarMaximumHeight
+import dev.chrisbanes.haze.hazeSource
+import dev.chrisbanes.haze.rememberHazeState
 
 @Composable
 fun WeekendScreen(
@@ -144,6 +146,7 @@ fun WeekendScreenTab(
     selectQualifyingType: (QualifyingSortType) -> Unit,
     refresh: () -> Unit,
 ) {
+    val hazeState = rememberHazeState()
     Box(
         modifier = Modifier.fillMaxSize()
     ) {
@@ -151,6 +154,10 @@ fun WeekendScreenTab(
             isLoading = isLoading,
             onRefresh = refresh,
             windowSizeClass = windowSizeClass,
+            modifier = Modifier
+                .fillMaxSize()
+                .hazeSource(state = hazeState)
+                .background(AppTheme.colors.surface),
             content = {
                 // Add custom padding for nav bar
                 val direction = LocalLayoutDirection.current
@@ -321,6 +328,7 @@ fun WeekendScreenTab(
                     .align(Alignment.BottomCenter)
                     .padding(bottom = paddingValues.calculateBottomPadding() + AppTheme.dimens.medium),
                 list = navigationItems,
+                hazeState = hazeState,
                 itemClicked = {
                     val tab = it.id.toEnum<WeekendTabs> { it.id }
                     if (tab != null) {

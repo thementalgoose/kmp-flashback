@@ -35,6 +35,7 @@ sqlite = "2.7.1"
 coil = "3.7.0"
 ksoup = "0.7.0"
 cmptoast = "1.0.8"
+haze = "2.2.0"
 
 # Testing
 mokkery = "3.7.0"
@@ -127,6 +128,10 @@ ksoup = { module = "com.mohamedrejeb.ksoup:ksoup-html", version.ref = "ksoup" }
 
 # CMP Toast
 cmptoast = { module = "network.chaintech:cmptoast", version.ref = "cmptoast" }
+
+# Haze
+haze = { module = "dev.chrisbanes.haze:haze", version.ref = "haze" }
+haze-blur = { module = "dev.chrisbanes.haze:haze-blur", version.ref = "haze" }
 
 # Coil
 coil_compose = { module = "io.coil-kt.coil3:coil-compose", version.ref = "coil" }

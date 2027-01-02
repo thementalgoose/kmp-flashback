@@ -13,11 +13,11 @@ internal class MenuIconsTest {
         val currentYear = LocalDate.now().year
         val typesNeeded = MenuIcons.entries
             .filter {
-                it.dateRanges.none { (start, end) ->
+                it.dateRanges.none { [start, end] ->
                     start.year == currentYear || end.year == currentYear
                 }
             }
 
-        assertTrue(typesNeeded.isNotEmpty(), "Menu icons for easter eggs require updated date ranges. Types needed = ${typesNeeded.joinToString { it.key }}")
+        assertTrue(typesNeeded.isEmpty(), "Menu icons for easter eggs require updated date ranges. Types needed = ${typesNeeded.joinToString { it.key }}")
     }
 }
