@@ -21,6 +21,7 @@ import tmg.flashback.analytics.constants.AnalyticsConstants.analyticsRound
 import tmg.flashback.analytics.constants.AnalyticsConstants.analyticsSeason
 import tmg.flashback.analytics.manager.AnalyticsManager
 import tmg.flashback.data.repo.repository.OverviewRepository
+import tmg.flashback.eastereggs.usecases.IsSnowEnabledUseCase
 import tmg.flashback.data.repo.repository.RaceRepository
 import tmg.flashback.device.usecases.OpenLocationUseCase
 import tmg.flashback.device.usecases.OpenWebpageUseCase
@@ -56,10 +57,13 @@ class WeekendViewModel(
     private val getPreviousRaceUseCase: GetPreviousRaceUseCase,
     private val crashlyticsManager: CrashlyticsManager,
     private val toastManager: ToastManager,
+    isSnowEnabledUseCase: IsSnowEnabledUseCase,
     coroutineScope: CoroutineScope? = null
 ): ViewModel() {
 
     private val scope: CoroutineScope = coroutineScope ?: viewModelScope
+
+    val isSnowEnabled: Boolean = isSnowEnabledUseCase()
 
     private val seasonRound: MutableStateFlow<Pair<Int, Int>?> = MutableStateFlow(null)
 

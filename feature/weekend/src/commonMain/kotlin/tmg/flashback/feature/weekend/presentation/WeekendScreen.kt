@@ -40,6 +40,7 @@ import androidx.window.core.layout.WindowSizeClass.Companion.WIDTH_DP_MEDIUM_LOW
 import coil3.compose.AsyncImagePainter
 import coil3.compose.rememberAsyncImagePainter
 import org.koin.compose.viewmodel.koinViewModel
+import tmg.flashback.eastereggs.presentation.snowShelf
 import tmg.flashback.analytics.constants.AnalyticsConstants
 import tmg.flashback.analytics.constants.AnalyticsConstants.analyticsCircuitId
 import tmg.flashback.analytics.constants.AnalyticsConstants.analyticsSeason
@@ -124,7 +125,8 @@ fun WeekendScreen(
         clickReportIssue = viewModel::reportIssue,
         selectResultType = viewModel::selectResultType,
         selectQualifyingType = viewModel::sortQualifyingBy,
-        refresh = viewModel::refresh
+        refresh = viewModel::refresh,
+        isSnowEnabled = viewModel.isSnowEnabled
     )
 }
 
@@ -145,6 +147,7 @@ fun WeekendScreenTab(
     selectResultType: (ResultType) -> Unit,
     selectQualifyingType: (QualifyingSortType) -> Unit,
     refresh: () -> Unit,
+    isSnowEnabled: Boolean = false,
 ) {
     val hazeState = rememberHazeState()
     Box(
@@ -326,7 +329,8 @@ fun WeekendScreenTab(
                     .background(Brush.verticalGradient(listOf(Color.Transparent, AppTheme.colors.surface)))
                     .padding(horizontal = AppTheme.dimens.medium)
                     .align(Alignment.BottomCenter)
-                    .padding(bottom = paddingValues.calculateBottomPadding() + AppTheme.dimens.medium),
+                    .padding(bottom = paddingValues.calculateBottomPadding() + AppTheme.dimens.medium)
+                    .snowShelf(isSnowEnabled),
                 list = navigationItems,
                 hazeState = hazeState,
                 itemClicked = {

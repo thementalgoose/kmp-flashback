@@ -60,6 +60,7 @@ import tmg.flashback.composeApp.presentation.navigation.previewAppNavigationView
 import tmg.flashback.composeApp.presentation.sync.SyncBottomSheet
 import tmg.flashback.composeApp.presentation.toScreen
 import tmg.flashback.eastereggs.presentation.snow
+import tmg.flashback.eastereggs.presentation.snowShelf
 import tmg.flashback.eastereggs.presentation.summer
 import tmg.flashback.feature.maintenance.presentation.forceupgrade.ForceUpgradeBottomSheet
 import tmg.flashback.infrastructure.device.Device
@@ -273,7 +274,8 @@ private fun BoxScope.BottomNav(
                 .offset(y = bottomNavPosition.value)
                 .background(Brush.verticalGradient(listOf(Color.Transparent, AppTheme.colors.surface)))
                 .padding(horizontal = AppTheme.dimens.medium)
-                .padding(bottom = systemNavigationBarHeight + bottomNavPadding),
+                .padding(bottom = systemNavigationBarHeight + bottomNavPadding)
+                .snowShelf(easterEggs.snow),
             list = items,
             hazeState = if (isVisible) hazeState else null,
             itemClicked = { item ->

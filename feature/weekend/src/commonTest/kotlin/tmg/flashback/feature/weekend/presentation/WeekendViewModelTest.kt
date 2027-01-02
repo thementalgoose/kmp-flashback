@@ -28,6 +28,7 @@ import tmg.flashback.formula1.model.Race
 import tmg.flashback.formula1.model.RaceInfo
 import tmg.flashback.formula1.model.SprintResult
 import tmg.flashback.formula1.model.model
+import tmg.flashback.eastereggs.usecases.IsSnowEnabledUseCase
 import tmg.flashback.ui.toasts.ToastManager
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -47,6 +48,7 @@ class WeekendViewModelTest {
     private val mockGetPreviousRaceUseCase: GetPreviousRaceUseCase = mock(autoUnit)
     private val mockCrashlyticsManager: CrashlyticsManager = mock(autoUnit)
     private val mockToastManager: ToastManager = mock(autoUnit)
+    private val mockIsSnowEnabledUseCase: IsSnowEnabledUseCase = mock()
 
     private fun kotlinx.coroutines.test.TestScope.createViewModel(): WeekendViewModel {
         return WeekendViewModel(
@@ -62,11 +64,13 @@ class WeekendViewModelTest {
             getPreviousRaceUseCase = mockGetPreviousRaceUseCase,
             crashlyticsManager = mockCrashlyticsManager,
             toastManager = mockToastManager,
+            isSnowEnabledUseCase = mockIsSnowEnabledUseCase,
             coroutineScope = backgroundScope
         )
     }
 
     private fun setupMocks(race: Race) {
+        every { mockIsSnowEnabledUseCase() } returns false
         every { mockRacesRepository.getRace(any(), any()) } returns flowOf(race)
         every { mockInfoDataMapper(race) } returns InfoModel.model()
         every { mockQualifyingDataMapper(race) } returns emptyList()
