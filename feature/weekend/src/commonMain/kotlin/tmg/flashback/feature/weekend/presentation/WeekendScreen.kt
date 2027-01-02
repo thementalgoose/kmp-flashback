@@ -75,6 +75,7 @@ import tmg.flashback.ui.components.tyres.TyreBottomSheet
 import tmg.flashback.ui.navigation.FloatingHorizontalNavigationBar
 import tmg.flashback.ui.navigation.NavigationItem
 import tmg.flashback.ui.navigation.appBarMaximumHeight
+import tmg.flashback.ui.navigation.floatingHorizontalNavHeight
 import dev.chrisbanes.haze.hazeSource
 import dev.chrisbanes.haze.rememberHazeState
 
@@ -330,7 +331,7 @@ fun WeekendScreenTab(
                     .padding(horizontal = AppTheme.dimens.medium)
                     .align(Alignment.BottomCenter)
                     .padding(bottom = paddingValues.calculateBottomPadding() + AppTheme.dimens.medium)
-                    .snowShelf(isSnowEnabled),
+                    .snowShelf(isSnowEnabled, cornerRadius = floatingHorizontalNavHeight / 2, verticalOffset = 4.dp),
                 list = navigationItems,
                 hazeState = hazeState,
                 itemClicked = {

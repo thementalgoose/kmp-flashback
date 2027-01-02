@@ -255,7 +255,7 @@ private fun BoxScope.BottomNav(
 ) {
     val bottomNavPadding = AppTheme.dimens.medium
     val systemNavigationBarHeight = WindowInsets.safeDrawing.asPaddingValues().calculateBottomPadding()
-    val hiddenOffset = floatingHorizontalNavHeight + systemNavigationBarHeight + bottomNavPadding
+    val hiddenOffset = floatingHorizontalNavHeight + systemNavigationBarHeight + bottomNavPadding + 8.dp
     val bottomNavPosition = animateDpAsState(
         targetValue = when ((navigationType == BottomNav) && showFloatingBar) {
             true -> 0.dp
@@ -275,7 +275,7 @@ private fun BoxScope.BottomNav(
                 .background(Brush.verticalGradient(listOf(Color.Transparent, AppTheme.colors.surface)))
                 .padding(horizontal = AppTheme.dimens.medium)
                 .padding(bottom = systemNavigationBarHeight + bottomNavPadding)
-                .snowShelf(easterEggs.snow),
+                .snowShelf(easterEggs.snow, cornerRadius = floatingHorizontalNavHeight / 2, verticalOffset = 4.dp),
             list = items,
             hazeState = if (isVisible) hazeState else null,
             itemClicked = { item ->

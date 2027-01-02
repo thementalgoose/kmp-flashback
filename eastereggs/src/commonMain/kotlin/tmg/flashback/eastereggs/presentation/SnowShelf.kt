@@ -27,6 +27,8 @@ import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import tmg.flashback.infrastructure.device.Device
+import kotlin.math.cos
+import kotlin.math.sin
 
 /**
  * Default wave for the top edge of the snow. Each value is a fraction (0..1) of the shelf
@@ -44,8 +46,7 @@ val defaultSnowShelfBottom: List<Float> = listOf(
 private val snowColor = Color.White
 private val snowShadeColor = Color(0xFFF4FAFF)
 private val shelfHeight = 20.dp
-private val shelfVerticalOffset = 7.dp
-private val shelfOverhang = 4.dp
+private val shelfHorizontalPadding = 4.dp
 
 /**
  * A layer of snow that sits on top of a component. Renders nothing when disabled.
@@ -70,8 +71,14 @@ fun SnowShelf(
 }
 
 /**
- * Draws a snow shelf over the top edge of the component, without affecting layout.
+ * Draws a snow shelf along the top edge of the component, without affecting layout. The
+ * highest point of the snow lines up with the top of the component, so it never draws above it.
+ * The ends slump down towards the bottom, and [horizontalPadding] keeps the shelf off the
+ * component's rounded corners.
+ * When [cornerRadius] is set, the ends of the snow follow the contour of the component's rounded
+ * top corners, softly slumping down over them, as if the snow is sat on top of a shelf.
  *
+ * @param verticalOffset lifts the whole shelf up by this amount, so it sits above the component
  * @param height target height of the snow shelf
  * @param top heights of the top edge, as fractions (0..1) of [height]
  * @param bottom heights of the bottom edge, as fractions (0..1) of [height]
@@ -81,18 +88,21 @@ fun Modifier.snowShelf(
     height: Dp = shelfHeight,
     top: List<Float> = defaultSnowShelfTop,
     bottom: List<Float> = defaultSnowShelfBottom,
-    verticalOffset: Dp = shelfVerticalOffset,
-    overhang: Dp = shelfOverhang,
+    horizontalPadding: Dp = shelfHorizontalPadding,
+    cornerRadius: Dp = 0.dp,
+    verticalOffset: Dp = 0.dp,
     color: Color = snowColor,
     shadeColor: Color = snowShadeColor,
 ): Modifier {
     if (!isEnabled || Device.isInstrumented) return this
     return this.drawWithContent {
         drawContent()
-        val overhangPx = overhang.toPx()
-        val shelfSize = Size(size.width + overhangPx * 2, height.toPx())
-        translate(left = -overhangPx, top = -verticalOffset.toPx()) {
-            drawSnowShelf(shelfSize, top, bottom, color, shadeColor)
+        val paddingPx = horizontalPadding.toPx()
+        val shelfSize = Size((size.width - paddingPx * 2).coerceAtLeast(0f), height.toPx())
+        val cornerPx = (cornerRadius - horizontalPadding).coerceAtLeast(0.dp).toPx()
+        val highestPoint = (top.minOrNull() ?: 0f).coerceIn(0f, 1f) * shelfSize.height
+        translate(left = paddingPx, top = -highestPoint - verticalOffset.toPx()) {
+            drawSnowShelf(shelfSize, top, bottom, color, shadeColor, cornerPx, highestPoint)
         }
     }
 }
@@ -103,17 +113,20 @@ private fun DrawScope.drawSnowShelf(
     bottom: List<Float>,
     color: Color,
     shadeColor: Color,
+    cornerRadius: Float = 0f,
+    topInset: Float = 0f,
 ) {
-    val shade = snowShelfPath(size, top, bottom)
+    val shade = snowShelfPath(size, top, bottom, cornerRadius = cornerRadius, topInset = topInset)
     // Highlight layer: sits between the top edge and the bottom edge
     val highlightBottom = top.zip(bottom.ifEmpty { top }) { t, b -> t + (b - t) * 0.45f }
-    val highlight = snowShelfPath(size, top, highlightBottom)
+    val highlight = snowShelfPath(
+        size, top, highlightBottom, capDepth = 0.45f, cornerRadius = cornerRadius, topInset = topInset
+    )
 
-    // Soft shadow
-    val shadowOffsets = listOf(0.5f to 0.06f, 1.5f to 0.05f, 2.5f to 0.04f)
-    shadowOffsets.forEach { (radius, alpha) ->
-        translate(top = radius.dp.toPx() * 0.5f) {
-            drawPath(shade, Color.Black.copy(alpha = alpha), style = androidx.compose.ui.graphics.drawscope.Stroke(width = radius.dp.toPx() * 2))
+    // Soft shadow: offset downwards only, so nothing is drawn above the top of the view
+    listOf(1f to 0.06f, 2f to 0.05f, 3f to 0.04f).forEach { (offset, alpha) ->
+        translate(top = offset.dp.toPx()) {
+            drawPath(shade, Color.Black.copy(alpha = alpha))
         }
     }
     drawPath(shade, shadeColor)
@@ -124,27 +137,115 @@ private fun DrawScope.drawSnowShelf(
  * Builds a closed path from a top and bottom list of fractions of the height, each linked by
  * smooth curves and evenly spaced across the width.
  */
-internal fun snowShelfPath(size: Size, top: List<Float>, bottom: List<Float>): Path {
-    val topPoints = top.ifEmpty { listOf(0f) }
-    val bottomPoints = bottom.ifEmpty { listOf(1f) }
+internal fun snowShelfPath(
+    size: Size,
+    top: List<Float>,
+    bottom: List<Float>,
+    capDepth: Float = 1f,
+    cornerRadius: Float = 0f,
+    topInset: Float = 0f,
+): Path {
+    val topValues = top.ifEmpty { listOf(0f) }
+    val bottomValues = bottom.ifEmpty { listOf(1f) }
+    if (cornerRadius > 0f) {
+        return cornerSnowShelfPath(size, topValues, bottomValues, cornerRadius.coerceAtMost(size.width / 4f), topInset)
+    }
+    // The ends are rounded caps that slump down towards the bottom of the shelf
+    val radius = minOf(size.height * 0.5f, size.width / 8f)
+    val capTop = size.height * 0.6f
+    // capDepth 1 = the cap reaches the bottom of the shelf, lower values stop part way down
+    val capBottom = capTop + (size.height - capTop) * capDepth
+    val left = radius
+    val right = size.width - radius
+    val interiorStart = radius * 2
+    val interiorEnd = size.width - radius * 2
+    val topPts = listOf(left to capTop) +
+        snowShelfPoints(topValues, size, interiorStart, interiorEnd) +
+        listOf(right to capTop)
+    val bottomPts = (listOf(left to capBottom) +
+        snowShelfPoints(bottomValues, size, interiorStart, interiorEnd) +
+        listOf(right to capBottom)).reversed()
+    val bulge = radius / 3f
     return Path().apply {
-        val topPts = snowShelfPoints(topPoints, size)
-        moveTo(topPts.first().first, topPts.first().second)
+        moveTo(left, capTop)
         curveThrough(topPts)
-        val bottomPts = snowShelfPoints(bottomPoints, size).reversed()
-        lineTo(bottomPts.first().first, bottomPts.first().second)
+        cubicTo(size.width + bulge, capTop, size.width + bulge, capBottom, right, capBottom)
         curveThrough(bottomPts)
+        cubicTo(-bulge, capBottom, -bulge, capTop, left, capTop)
         close()
     }
 }
 
-internal fun snowShelfPoints(values: List<Float>, size: Size): List<Pair<Float, Float>> {
+private const val cornerEndAngle = 0.96f // radians, ~55 degrees round the corner
+private const val cornerSamples = 8
+private const val cornerEndThickness = 0.35f
+
+/**
+ * Snow path whose ends follow a rounded corner. The contour of the component's corner starts
+ * [topInset] below the shelf's origin. The snow hugs the contour and thins out as it slumps
+ * down it, ending in a soft rounded cap.
+ */
+private fun cornerSnowShelfPath(
+    size: Size,
+    topValues: List<Float>,
+    bottomValues: List<Float>,
+    radius: Float,
+    topInset: Float,
+): Path {
+    val topEdge = topValues.first() * size.height
+    val bottomEdge = bottomValues.first() * size.height
+    val topEdgeEnd = topValues.last() * size.height
+    val bottomEdgeEnd = bottomValues.last() * size.height
+
+    // Point on the corner contour at [angle] round from the top, for the left corner. Returns
+    // the x, the contour's y, and how thick the snow is (1 at the top, thinning down the corner)
+    fun corner(angle: Float, edgeTop: Float, edgeBottom: Float): Triple<Float, Float, Float> {
+        val x = radius - radius * sin(angle)
+        val contourY = topInset + radius * (1f - cos(angle))
+        val thickness = 1f - (1f - cornerEndThickness) * (angle / cornerEndAngle)
+        return Triple(x, contourY + (edgeTop - topInset) * thickness, contourY + (edgeBottom - topInset) * thickness)
+    }
+
+    val angles = List(cornerSamples + 1) { cornerEndAngle * (cornerSamples - it) / cornerSamples }
+    val leftTop = angles.map { corner(it, topEdge, bottomEdge).let { (x, t, _) -> x to t } }
+    val leftBottom = angles.map { corner(it, topEdge, bottomEdge).let { (x, _, b) -> x to b } }
+    val rightTop = angles.map { corner(it, topEdgeEnd, bottomEdgeEnd).let { (x, t, _) -> size.width - x to t } }.reversed()
+    val rightBottom = angles.map { corner(it, topEdgeEnd, bottomEdgeEnd).let { (x, _, b) -> size.width - x to b } }.reversed()
+
+    val interiorTop = snowShelfPoints(topValues, size, radius, size.width - radius)
+    val interiorBottom = snowShelfPoints(bottomValues, size, radius, size.width - radius)
+
+    return Path().apply {
+        moveTo(leftTop.first().first, leftTop.first().second)
+        // Top edge: down the left corner up to the wave, across, and down the right corner
+        curveThrough(leftTop + interiorTop.drop(1).dropLast(1) + rightTop)
+        // Soft rounded cap on the right end
+        val rightEndTop = rightTop.last()
+        val rightEndBottom = rightBottom.last()
+        val capBulge = (rightEndBottom.second - rightEndTop.second).coerceAtLeast(1f)
+        cubicTo(rightEndTop.first + capBulge, rightEndTop.second, rightEndBottom.first + capBulge, rightEndBottom.second, rightEndBottom.first, rightEndBottom.second)
+        // Bottom edge back again
+        curveThrough(rightBottom.reversed() + interiorBottom.drop(1).dropLast(1).reversed() + leftBottom.reversed())
+        val leftEndTop = leftTop.first()
+        val leftEndBottom = leftBottom.first()
+        cubicTo(leftEndBottom.first - capBulge, leftEndBottom.second, leftEndTop.first - capBulge, leftEndTop.second, leftEndTop.first, leftEndTop.second)
+        close()
+    }
+}
+
+/** Evenly spaced points between [startX] and [endX], scaled to the height of [size]. */
+internal fun snowShelfPoints(
+    values: List<Float>,
+    size: Size,
+    startX: Float = 0f,
+    endX: Float = size.width,
+): List<Pair<Float, Float>> {
     if (values.size == 1) {
         val y = values[0].coerceIn(0f, 1f) * size.height
-        return listOf(0f to y, size.width to y)
+        return listOf(startX to y, endX to y)
     }
     return values.mapIndexed { index, value ->
-        (size.width * index / (values.size - 1)) to (value.coerceIn(0f, 1f) * size.height)
+        (startX + (endX - startX) * index / (values.size - 1)) to (value.coerceIn(0f, 1f) * size.height)
     }
 }
 
